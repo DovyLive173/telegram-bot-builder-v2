@@ -6,7 +6,16 @@
  */
 import "dotenv/config";
 
-const { BOT_TOKEN, WEBHOOK_URL, WEBHOOK_SECRET } = process.env;
+// Default Tailscale domain for this environment
+const TAILSCALE_DOMAIN = "https://arm-vnic.tail1d02cb.ts.net";
+
+let { BOT_TOKEN, WEBHOOK_URL, WEBHOOK_SECRET } = process.env;
+
+// Fallback to Tailscale if WEBHOOK_URL is not provided
+if (!WEBHOOK_URL && process.env.NODE_ENV !== "production") {
+  console.log(`ℹ️  WEBHOOK_URL not set. Falling back to Tailscale domain: ${TAILSCALE_DOMAIN}`);
+  WEBHOOK_URL = TAILSCALE_DOMAIN;
+}
 
 if (!BOT_TOKEN || !WEBHOOK_URL || !WEBHOOK_SECRET) {
   console.error("Missing required env: BOT_TOKEN, WEBHOOK_URL, WEBHOOK_SECRET");

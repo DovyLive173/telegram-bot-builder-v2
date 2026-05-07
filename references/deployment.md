@@ -416,23 +416,42 @@ jobs:
 
 ---
 
-## 9. Local development
+## 9. Local development (Tailscale Funnel)
+
+Per global preferences, **Tailscale Funnel** is the preferred method for exposing local bots and Mini Apps for testing. It provides a stable, HTTPS-enabled domain without configuring third-party tunnels (like ngrok or cloudflared).
+
+### Step 1: Start the local services
 
 ```bash
-# 1. Tunnel the Mini App for HTTPS
-cloudflared tunnel --url http://localhost:5173
-
-# 2. In another terminal, run the Mini App
-pnpm --filter miniapp dev
-
-# 3. In another terminal, run the bot in long-polling mode
+# Terminal 1: Run the bot in long-polling mode (easiest for dev)
 BOT_TOKEN=$DEV_TOKEN pnpm --filter bot dev:poll
 
-# 4. Set the Mini App URL in BotFather to the cloudflared URL
+# Terminal 2: Run the Mini App (Vite)
+pnpm --filter miniapp dev
 ```
 
-For dev, use **long polling** locally (`bot.start()`); switch to webhook
-in CI/CD.
+### Step 2: Expose via Tailscale Funnel
+
+Expose the Mini App (usually port 5173) to your fixed Tailnet domain:
+
+```bash
+# Expose the Mini App
+tailscale funnel 5173
+```
+
+Your Mini App is now available at:
+`https://arm-vnic.tail1d02cb.ts.net`
+
+### Step 3: Configure BotFather
+
+1. Open **@BotFather**.
+2. Select your bot → **Bot Settings** → **Menu Button** / **Configure Mini App**.
+3. Set the URL to your Tailnet address: `https://arm-vnic.tail1d02cb.ts.net`.
+
+### Why Tailscale Funnel?
+- **Fixed Domain**: Your URL doesn't change every time you restart the tunnel.
+- **Native HTTPS**: Telegram requires HTTPS for all Mini App URLs.
+- **Security**: Access is routed through your private Tailnet.
 
 ---
 
