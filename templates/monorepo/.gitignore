@@ -1,0 +1,12 @@
+node_modules
+dist
+.turbo
+.wrangler
+.vinxi
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+coverage
+.cache

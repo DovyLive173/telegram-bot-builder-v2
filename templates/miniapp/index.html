@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <!--
+      MANDATORY: This MUST be the FIRST <script> in <head>. Do not move it
+      below the bundler script tag, do not import via Vite. Telegram requires
+      this exact URL with version "?62" or higher.
+    -->
+    <script src="https://telegram.org/js/telegram-web-app.js?62"></script>
+
+    <title>{{BOT_DISPLAY_NAME}}</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

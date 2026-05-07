@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/*
+  Map Telegram theme variables to Tailwind theme tokens.
+  Use `bg-tg-bg`, `text-tg-text`, etc. anywhere in the app.
+  NEVER hardcode hex colors. Theme adapts automatically to dark/custom themes.
+*/
+@theme {
+  --color-tg-bg: var(--tg-theme-bg-color);
+  --color-tg-bg-secondary: var(--tg-theme-secondary-bg-color);
+  --color-tg-bg-section: var(--tg-theme-section-bg-color);
+  --color-tg-bg-header: var(--tg-theme-header-bg-color);
+  --color-tg-bg-bottom-bar: var(--tg-theme-bottom-bar-bg-color);
+  --color-tg-text: var(--tg-theme-text-color);
+  --color-tg-text-hint: var(--tg-theme-hint-color);
+  --color-tg-text-subtitle: var(--tg-theme-subtitle-text-color);
+  --color-tg-text-section-header: var(--tg-theme-section-header-text-color);
+  --color-tg-text-destructive: var(--tg-theme-destructive-text-color);
+  --color-tg-link: var(--tg-theme-link-color);
+  --color-tg-accent: var(--tg-theme-accent-text-color);
+  --color-tg-button: var(--tg-theme-button-color);
+  --color-tg-button-text: var(--tg-theme-button-text-color);
+  --color-tg-separator: var(--tg-theme-section-separator-color);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--tg-theme-bg-color);
+  color: var(--tg-theme-text-color);
+  /* Use stable height for layout, not live height */
+  height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  overflow-y: auto;
+  /* Respect device safe areas (notch, home indicator) */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/*
+  Reduced-motion: applied via JS for Android perf class LOW or
+  prefers-reduced-motion. Disables animations to avoid jank on low-end devices.
+*/
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* RTL support for Hebrew/Arabic/Persian languages */
+[dir="rtl"] {
+  text-align: right;
+}

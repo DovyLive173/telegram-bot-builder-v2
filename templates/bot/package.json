@@ -1,0 +1,43 @@
+{
+  "name": "bot",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:poll": "tsx watch src/dev-poll.ts",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "grammy": "^1.42.0",
+    "@grammyjs/conversations": "^2.0.0",
+    "@grammyjs/auto-retry": "^2.0.0",
+    "@grammyjs/transformer-throttler": "^1.2.0",
+    "@grammyjs/ratelimiter": "^1.2.0",
+    "@grammyjs/parse-mode": "^1.10.0",
+    "@grammyjs/i18n": "^1.1.0",
+    "@grammyjs/menu": "^1.3.0",
+    "@grammyjs/hydrate": "^1.4.0",
+    "@grammyjs/storage-cloudflare": "^2.5.0",
+    "@telegram-apps/init-data-node": "^2.0.10",
+    "hono": "^4.6.0",
+    "zod": "^3.23.0",
+    "drizzle-orm": "^0.33.0",
+    "@neondatabase/serverless": "^0.9.0",
+    "db": "workspace:*",
+    "shared": "workspace:*"
+  },
+  "devDependencies": {
+    "wrangler": "^3.78.0",
+    "@cloudflare/workers-types": "^4.20240909.0",
+    "typescript": "^5.4.0",
+    "tsx": "^4.7.0",
+    "vitest": "^1.6.0",
+    "eslint": "^8.57.0"
+  }
+}

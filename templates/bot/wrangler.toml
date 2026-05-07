@@ -1,0 +1,24 @@
+name = "{{PROJECT_NAME}}-bot"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+BOT_USERNAME = "{{BOT_USERNAME}}"
+
+# Set via: wrangler secret put BOT_TOKEN
+# Set via: wrangler secret put BOT_INFO       # JSON of getMe()
+# Set via: wrangler secret put WEBHOOK_SECRET
+# Set via: wrangler secret put SESSION_SECRET
+# Set via: wrangler secret put DATABASE_URL
+# Set via: wrangler secret put SENTRY_DSN_BOT (optional)
+
+# Per-user session storage
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "REPLACE_WITH_KV_ID"
+
+# Rate-limit & cache
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_KV_ID"
